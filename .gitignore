@@ -1,0 +1,12 @@
+.next
+node_modules
+out
+dist
+.vercel
+.tmp
+moduleyolola
+*.log
+backend/.venv
+backend/db.sqlite3
+backend/**/__pycache__
+backend/.env
