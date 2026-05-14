@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   CreditCard,
   LayoutDashboard,
   MessageSquareText,
@@ -12,18 +14,19 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
+import { useState } from "react";
 
 import { Logo } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Tong quan", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Xac thuc anh", href: "/dashboard/diagnosis", icon: ScanSearch },
-  { label: "Ke hoach trong cay", href: "/dashboard/crop-plans", icon: CalendarDays },
-  { label: "Chat tu van", href: "/dashboard/chat", icon: MessageSquareText },
-  { label: "Lich su", href: "/dashboard/history", icon: ShieldCheck },
-  { label: "Goi dich vu", href: "/dashboard/pricing", icon: CreditCard },
-  { label: "Ho so", href: "/dashboard/profile", icon: UserRound },
+  { label: "Tổng quan", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Xác thực ảnh", href: "/dashboard/diagnosis", icon: ScanSearch },
+  { label: "Kế hoạch trồng cây", href: "/dashboard/crop-plans", icon: CalendarDays },
+  { label: "Chat tư vấn", href: "/dashboard/chat", icon: MessageSquareText },
+  { label: "Lịch sử", href: "/dashboard/history", icon: ShieldCheck },
+  { label: "Gói dịch vụ", href: "/dashboard/pricing", icon: CreditCard },
+  { label: "Hồ sơ", href: "/dashboard/profile", icon: UserRound },
 ];
 
 export function Sidebar({
@@ -34,39 +37,53 @@ export function Sidebar({
   onClose: () => void;
 }) {
   const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState(false);
+  const widthClass = collapsed ? "lg:w-[72px]" : "lg:w-[240px]";
 
   return (
     <>
       <div
         className={cn(
-          "fixed inset-0 z-40 bg-slate-950/50 transition lg:hidden",
+          "fixed inset-0 z-40 bg-leaf-950/60 transition lg:hidden",
           mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
+        aria-hidden={!mobileOpen}
         onClick={onClose}
       />
       <aside
         className={cn(
-          "fixed left-0 top-0 z-50 flex h-screen w-[290px] flex-col border-r border-white/10 bg-[#0f2119]/95 p-5 text-white backdrop-blur-xl transition-transform lg:translate-x-0",
-          mobileOpen ? "translate-x-0" : "-translate-x-full",
+          "fixed left-0 top-0 z-50 flex h-screen flex-col border-r border-border-dark bg-app-surface p-4 text-on-dark transition-[width,transform] duration-200 ease-out lg:translate-x-0",
+          widthClass,
+          mobileOpen ? "w-[240px] translate-x-0" : "-translate-x-full lg:translate-x-0",
         )}
       >
-        <Logo dark href="/dashboard" />
+        <div className="flex items-center justify-between gap-2">
+          <Logo dark compact={collapsed} href="/dashboard" className="min-w-0" />
+          <button
+            type="button"
+            aria-label={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border-dark text-muted-on-dark transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40 lg:inline-flex"
+            onClick={() => setCollapsed((c) => !c)}
+          >
+            {collapsed ? <ChevronRight strokeWidth={1.75} className="h-4 w-4" /> : <ChevronLeft strokeWidth={1.75} className="h-4 w-4" />}
+          </button>
+        </div>
 
-        <div className="mt-8 rounded-[28px] border border-white/10 bg-white/5 p-4">
-          <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-brand-800/80 to-brand-900/60 p-4 shadow-sm">
-            <div className="rounded-2xl bg-brand-500/20 p-3">
-              <Sparkles size={18} className="text-lime-200" />
+        <div className="mt-6 rounded-lg border border-border-dark bg-app-surface-2 p-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-leaf-500/20 text-leaf-200">
+              <Sparkles strokeWidth={1.75} className="h-4 w-4" />
             </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.24em] text-emerald-50/60">
-                Lich thong minh
+            <div className={cn("min-w-0", collapsed && "lg:hidden")}>
+              <p className="text-overline text-muted-on-dark">Lịch thông minh</p>
+              <p className="mt-0.5 text-body-sm font-semibold leading-snug text-on-dark">
+                Chăm cây theo địa điểm và thời tiết
               </p>
-              <p className="mt-1 text-sm font-semibold text-white">Cham cay theo dia diem va thoi tiet</p>
             </div>
           </div>
         </div>
 
-        <nav className="mt-8 space-y-2">
+        <nav className="mt-6 flex-1 space-y-1 overflow-y-auto" aria-label="Điều hướng chính">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -76,29 +93,26 @@ export function Sidebar({
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
+                title={collapsed ? item.label : undefined}
                 className={cn(
-                  "flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition",
+                  "flex items-center gap-3 rounded-md px-3 py-2.5 text-body font-medium transition duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40",
                   active
-                    ? "bg-white text-ink shadow-soft"
-                    : "text-white/70 hover:bg-white/10 hover:text-white",
+                    ? "bg-leaf-500 text-white shadow-sm"
+                    : "text-muted-on-dark hover:bg-white/5 hover:text-on-dark",
+                  collapsed && "lg:justify-center lg:px-2",
                 )}
               >
-                <Icon size={18} />
-                {item.label}
+                <Icon strokeWidth={1.75} className="h-[18px] w-[18px] shrink-0" aria-hidden />
+                <span className={cn("truncate", collapsed && "lg:sr-only")}>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-auto rounded-[28px] border border-white/10 bg-gradient-to-br from-brand-800/80 via-brand-900 to-brand-800 p-5 shadow-inner">
-          <p className="text-xs uppercase tracking-[0.24em] text-emerald-100/60">
-            Leafiq Planner
-          </p>
-          <h3 className="mt-3 font-display text-xl font-semibold">
-            Theo doi tung viec can lam cho vu trong
-          </h3>
-          <p className="mt-2 text-sm leading-6 text-emerald-50/75">
-            Tao ke hoach theo dia diem, xem viec can lam hom nay va nhan nhac viec dung luc.
+        <div className={cn("mt-4 rounded-lg border border-border-dark bg-app-surface-2 p-4", collapsed && "lg:hidden")}>
+          <p className="text-overline text-muted-on-dark">Agromind AI Planner</p>
+          <p className="mt-2 text-body-sm leading-relaxed text-muted-on-dark">
+            Theo dõi từng việc cần làm cho vụ trồng — nhắc việc đúng lúc.
           </p>
         </div>
       </aside>

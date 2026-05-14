@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Toaster } from "sonner";
 
 import { UpgradeModal } from "@/components/pricing/upgrade-modal";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,12 +28,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   if (!mounted || !initialized) {
     return (
-      <div className="min-h-screen bg-dashboard-mesh px-6 py-8">
-        <div className="grid gap-6 lg:grid-cols-[290px_minmax(0,1fr)]">
-          <Skeleton className="h-[calc(100vh-4rem)] rounded-[32px]" />
+      <div className="dark theme-dashboard min-h-screen bg-dashboard-mesh px-4 py-6 sm:px-6">
+        <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+          <Skeleton className="hidden h-[calc(100vh-3rem)] rounded-lg lg:block" />
           <div className="space-y-6">
-            <Skeleton className="h-32 rounded-[32px]" />
-            <Skeleton className="h-[70vh] rounded-[32px]" />
+            <Skeleton className="h-[72px] rounded-lg" />
+            <Skeleton className="min-h-[60vh] rounded-lg" />
           </div>
         </div>
       </div>
@@ -40,14 +41,20 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-dashboard-mesh">
+    <div className="dark theme-dashboard min-h-screen bg-dashboard-mesh text-on-dark">
+      <Toaster richColors position="top-center" theme="dark" closeButton />
       <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
-      <div className="lg:pl-[290px]">
+      <div className="flex min-h-screen flex-col lg:pl-[240px]">
         <DashboardTopbar
           onOpenUpgrade={() => setUpgradeOpen(true)}
           onOpenMobileNav={() => setMobileOpen(true)}
         />
-        <main className="px-4 py-6 sm:px-6 lg:px-10">{children}</main>
+        <main
+          id="main-content"
+          className="page-content relative z-0 flex-1 scroll-mt-[88px] px-4 pb-8 pt-6 sm:px-6 lg:px-8"
+        >
+          {children}
+        </main>
       </div>
       <UpgradeModal open={upgradeOpen} onClose={() => setUpgradeOpen(false)} />
     </div>

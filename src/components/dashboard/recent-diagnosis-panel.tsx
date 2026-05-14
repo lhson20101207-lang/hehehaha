@@ -13,55 +13,40 @@ export function RecentDiagnosisPanel() {
   const items = records.slice(0, 3);
 
   return (
-    <Card className="relative overflow-hidden rounded-[32px] border-emerald-100/70">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white via-emerald-50/80 to-lime-50/70" />
-      <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 rounded-full bg-emerald-100/80 blur-3xl" />
-
-      <div className="relative flex items-center justify-between gap-4">
+    <Card variant="dark" padding="md" className="flex min-h-0 flex-col">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-700/70">
-            Xac thuc gan day
-          </p>
-          <h2 className="mt-3 font-display text-3xl font-semibold text-slate-950">
-            Cac anh la noi bat trong tuan nay
-          </h2>
+          <p className="text-overline text-muted-on-dark">Xác thực gần đây</p>
+          <h2 className="mt-1 text-h2 text-on-dark">Ảnh lá nổi bật trong tuần</h2>
         </div>
-
         <Link
           href="/dashboard/history"
-          className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-white hover:text-slate-950"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border-dark px-3 py-1.5 text-body-sm font-medium text-on-dark transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40"
         >
-          Xem tat ca
-          <ArrowUpRight size={16} />
+          Xem tất cả
+          <ArrowUpRight strokeWidth={1.75} className="h-4 w-4" aria-hidden />
         </Link>
       </div>
 
-      <div className="relative mt-6 grid gap-4 lg:grid-cols-3">
+      <ul className="mt-4 space-y-2">
         {items.map((item) => (
-          <Link
-            key={item.id}
-            href={`/dashboard/results/${item.id}`}
-            className="group rounded-[28px] border border-emerald-100 bg-white/80 p-5 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:bg-white"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <Badge variant="brand">{item.plant}</Badge>
-              <span className="text-xs text-slate-500">{formatDate(item.createdAt)}</span>
-            </div>
-
-            <h3 className="mt-4 font-display text-2xl font-semibold text-slate-950">
-              {item.disease}
-            </h3>
-            <p className="mt-3 text-sm leading-7 text-slate-600">{item.note}</p>
-
-            <div className="mt-5 flex items-center justify-between text-sm text-slate-500">
-              <span>Do tin cay YOLO</span>
-              <span className="font-semibold text-emerald-700">
-                {formatConfidence(item.leafConfidence ?? item.confidence)}
-              </span>
-            </div>
-          </Link>
+          <li key={item.id}>
+            <Link
+              href={`/dashboard/results/${item.id}`}
+              className="no-underline flex flex-col gap-2 rounded-md border border-border-dark bg-app-surface-2 p-3 transition duration-150 hover:border-leaf-500/30 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                <Badge variant="brand">{item.plant}</Badge>
+                <span className="text-body-sm font-semibold text-on-dark">{item.disease}</span>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-3 text-body-sm text-muted-on-dark">
+                <span>{formatDate(item.createdAt)}</span>
+                <span className="tabular-nums text-leaf-300">{formatConfidence(item.leafConfidence ?? item.confidence)}</span>
+              </div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </Card>
   );
 }

@@ -11,7 +11,7 @@ export function FeaturesSection() {
       id="tinh-nang"
       eyebrow="Tính năng nổi bật"
       title="Một hành trình AI nông nghiệp được thiết kế như sản phẩm thực tế, không chỉ là giao diện minh họa."
-      description="Leafiq cho thấy rõ từng lớp giá trị từ xác thực ảnh đầu vào, lưu lịch sử, tư vấn Light RAG đến lộ trình mở rộng CNN sau này."
+      description="Agromind AI cho thấy rõ từng lớp giá trị từ xác thực ảnh đầu vào, lưu lịch sử, tư vấn Light RAG đến lộ trình mở rộng CNN sau này."
     >
       <div className="grid gap-5 lg:grid-cols-3">
         {featureItems.map((item, index) => (

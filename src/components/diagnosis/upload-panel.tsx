@@ -119,7 +119,7 @@ export function UploadPanel({
             </h3>
 
             <p className="mt-4 max-w-3xl text-sm leading-8 text-slate-600 sm:text-[15px]">
-              Leafiq sẽ kiểm tra xem ảnh bạn gửi lên có đúng là lá cây hay không. Nếu ảnh phù hợp,
+              Agromind AI sẽ kiểm tra xem ảnh bạn gửi lên có đúng là lá cây hay không. Nếu ảnh phù hợp,
               bạn có thể lưu lại kết quả và tiếp tục hỏi AI hoặc chuyên gia.
             </p>
           </div>

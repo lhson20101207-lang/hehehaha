@@ -1,76 +1,58 @@
 import Link from "next/link";
-import { CalendarRange, CreditCard, History, MessageSquareText, ScanSearch } from "lucide-react";
-
-import { Card } from "@/components/ui/card";
+import { ArrowRight, CalendarRange, History, MessageSquareText, ScanSearch } from "lucide-react";
 
 const quickLinks = [
   {
-    title: "Kiem tra anh la",
-    description: "Tai anh hoac chup anh de kiem tra xem day co dung la la cay hay khong.",
+    title: "Kiểm tra ảnh lá",
+    description: "Tải hoặc chụp ảnh để xác minh lá cây.",
     href: "/dashboard/diagnosis",
     icon: ScanSearch,
   },
   {
-    title: "Lap ke hoach trong cay",
-    description: "Chon dia diem, tao lich cham cay theo tung buoc va nhan nhac viec dung luc.",
-    href: "/dashboard/crop-plans",
-    icon: CalendarRange,
-  },
-  {
-    title: "Chat tu van",
-    description: "Mo phan chat de hoi AI hoac chuyen gia nong nghiep.",
+    title: "Chat tư vấn",
+    description: "Hỏi AI hoặc chuyên gia nông nghiệp.",
     href: "/dashboard/chat",
     icon: MessageSquareText,
   },
   {
-    title: "Lich su anh",
-    description: "Xem lai nhung anh la ban da kiem tra truoc do va mo nhanh ket qua cu.",
+    title: "Lịch sử ảnh",
+    description: "Xem lại các lần kiểm tra trước.",
     href: "/dashboard/history",
     icon: History,
   },
   {
-    title: "Xem goi dich vu",
-    description: "So sanh cac goi de chon trai nghiem phu hop hon voi nhu cau.",
-    href: "/dashboard/pricing",
-    icon: CreditCard,
+    title: "Kế hoạch trồng cây",
+    description: "Lịch chăm cây theo bước.",
+    href: "/dashboard/crop-plans",
+    icon: CalendarRange,
   },
-];
-
-const panelAccents = [
-  "from-white via-emerald-50/80 to-emerald-100/70",
-  "from-white via-lime-50/85 to-emerald-100/70",
-  "from-white via-sky-50/80 to-emerald-50/70",
-  "from-white via-lime-50/75 to-emerald-50/70",
-  "from-white via-amber-50/70 to-lime-50/80",
 ];
 
 export function QuickAccessPanel() {
   return (
-    <div className="grid gap-4 xl:grid-cols-2">
-      {quickLinks.map((item, index) => {
+    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {quickLinks.map((item) => {
         const Icon = item.icon;
-
         return (
-          <Link key={item.href} href={item.href}>
-            <Card className="group relative h-full overflow-hidden rounded-[30px] border-emerald-100/70 transition duration-300 hover:-translate-y-1 hover:shadow-float">
-              <div
-                className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${panelAccents[index] ?? panelAccents[0]}`}
+          <Link
+            key={item.href}
+            href={item.href}
+            className="group flex min-h-[100px] flex-col justify-between rounded-lg border border-border-dark bg-app-surface p-4 text-on-dark shadow-sm transition duration-150 ease-out hover:-translate-y-px hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-leaf-500/15 text-leaf-200">
+                <Icon strokeWidth={1.75} className="h-4 w-4" aria-hidden />
+              </span>
+              <ArrowRight
+                strokeWidth={1.75}
+                className="h-4 w-4 shrink-0 text-muted-on-dark transition group-hover:translate-x-0.5 group-hover:text-on-dark"
+                aria-hidden
               />
-              <div className="pointer-events-none absolute bottom-0 right-0 h-28 w-28 rounded-full bg-white/80 blur-2xl" />
-
-              <div className="relative flex items-start gap-4">
-                <div className="rounded-2xl bg-[#10231c] p-3 text-emerald-50 shadow-soft transition duration-300 group-hover:scale-105">
-                  <Icon size={20} />
-                </div>
-
-                <div>
-                  <h3 className="font-display text-2xl font-semibold text-slate-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">{item.description}</p>
-                </div>
-              </div>
-            </Card>
+            </div>
+            <div>
+              <h3 className="text-h3 text-on-dark">{item.title}</h3>
+              <p className="mt-1 line-clamp-2 text-body-sm text-muted-on-dark">{item.description}</p>
+            </div>
           </Link>
         );
       })}

@@ -22,7 +22,7 @@ type DjangoMeResponse = {
 
 function mapMeToUserProfile(me: DjangoMeResponse): UserProfile {
   return {
-    name: me.full_name?.trim() || me.email.split("@")[0] || me.username,
+    name: me.full_name?.trim() || "Người dùng Agromind AI",
     email: me.email,
     avatar: me.avatar_url || "/avatars/user-demo.svg",
     currentPlan: me.current_plan ?? "free",
@@ -45,9 +45,9 @@ async function djangoFetch<T>(path: string, init?: RequestInit): Promise<T> {
     });
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
-      throw new Error("Ket noi backend qua lau. Vui long kiem tra server Django.");
+      throw new Error("Kết nối backend quá lâu. Vui lòng kiểm tra server Django.");
     }
-    throw new Error("Khong the ket noi backend Django. Vui long mo backend truoc khi dang nhap.");
+    throw new Error("Không thể kết nối backend Django. Vui lòng mở backend trước khi đăng nhập.");
   } finally {
     clearTimeout(timeout);
   }

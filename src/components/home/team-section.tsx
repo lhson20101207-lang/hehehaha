@@ -10,7 +10,7 @@ export function TeamSection() {
     <SectionShell
       id="thanh-vien"
       eyebrow="Đội ngũ dự án"
-      title="Nhóm xây dựng Leafiq kết hợp tư duy AI, sản phẩm và hiểu biết nông nghiệp."
+      title="Nhóm xây dựng Agromind AI kết hợp tư duy AI, sản phẩm và hiểu biết nông nghiệp."
       description="Các card thành viên được trình bày như một đội ngũ thật đang chuẩn bị thương mại hóa giải pháp, giúp tăng niềm tin thương hiệu ngay từ landing page."
     >
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">

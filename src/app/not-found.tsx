@@ -10,7 +10,7 @@ export default function NotFound() {
           404
         </p>
         <h1 className="mt-4 font-display text-4xl font-semibold text-ink">
-          Trang bạn tìm không tồn tại trong demo Leafiq
+          Trang bạn tìm không tồn tại trong demo Agromind AI
         </h1>
         <p className="mt-4 text-sm leading-7 text-slate-600">
           Bạn có thể quay lại landing page hoặc vào thẳng dashboard sau khi đăng nhập demo.

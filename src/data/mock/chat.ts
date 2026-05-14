@@ -5,7 +5,7 @@ export const assistantMessages: ChatMessage[] = [
     id: "assistant-1",
     role: "assistant",
     content:
-      "Đây là kênh chat AI thông thường của Leafiq. Bạn có thể trò chuyện tự nhiên như với ChatGPT để hỏi về cách chụp ảnh lá, cách mô tả triệu chứng và những bước nên làm tiếp theo.",
+      "Đây là kênh chat AI thông thường của Agromind AI. Bạn có thể trò chuyện tự nhiên như với ChatGPT để hỏi về cách chụp ảnh lá, cách mô tả triệu chứng và những bước nên làm tiếp theo.",
     createdAt: "2026-04-03T07:10:00.000Z",
   },
 ];

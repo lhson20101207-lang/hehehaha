@@ -118,7 +118,7 @@ export default function DashboardChatPage() {
             id: `${mode}-${Date.now()}-fallback`,
             role: "assistant",
             content:
-              "Leafiq chưa kết nối được tới API chat ở lượt này. Bạn có thể thử lại sau vài giây hoặc kiểm tra dev server nội bộ.",
+              "Agromind AI chưa kết nối được tới API chat ở lượt này. Bạn có thể thử lại sau vài giây hoặc kiểm tra dev server nội bộ.",
             createdAt: new Date().toISOString(),
           },
         ],
@@ -141,7 +141,7 @@ export default function DashboardChatPage() {
               Chat tư vấn
             </p>
             <h2 className="mt-3 font-display text-4xl font-semibold">
-              Khu chat của Leafiq gồm trợ lý AI thường và kênh chuyên gia nông nghiệp.
+              Khu chat của Agromind AI gồm trợ lý AI thường và kênh chuyên gia nông nghiệp.
             </h2>
             <p className="mt-3 text-sm leading-7 text-emerald-50/75">{subtitle}</p>
           </div>

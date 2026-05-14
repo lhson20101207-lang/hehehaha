@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CalendarRange, Plus, TriangleAlert } from "lucide-react";
+import { Leaf, Plus, Sprout, TriangleAlert } from "lucide-react";
 
 import { CropPlanListCard } from "@/components/crop-plans/crop-plan-list-card";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,10 @@ export default function CropPlansPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!accessToken) return;
+    if (!accessToken) {
+      setLoading(false);
+      return;
+    }
     void (async () => {
       try {
         setLoading(true);
@@ -31,7 +34,7 @@ export default function CropPlansPage() {
         setPlans(planData);
         setReminders(reminderData);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Khong tai duoc danh sach ke hoach.");
+        setError(err instanceof Error ? err.message : "Không tải được danh sách kế hoạch.");
       } finally {
         setLoading(false);
       }
@@ -45,73 +48,78 @@ export default function CropPlansPage() {
 
   return (
     <div className="space-y-6">
-      <Card className="rounded-[32px] border-emerald-100/70 bg-gradient-to-br from-white via-[#f5fceb] to-emerald-50 p-6 sm:p-8">
+      <Card className="rounded-lg border-emerald-100/70 bg-gradient-to-br from-white via-[#f5fceb] to-emerald-50 p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700/65">
-              Crop planner
-            </p>
-            <h1 className="mt-3 font-display text-3xl font-semibold text-slate-950 sm:text-4xl">
-              Ke hoach trong cay cua ban
-            </h1>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
-              Xem cac vu trong dang chay, viec can lam hom nay va mo nhanh timeline cham cay theo dia diem.
+            <p className="text-overline text-leaf-700">Crop planner</p>
+            <h1 className="mt-2 text-h2 text-ink-900 sm:text-h1">Kế hoạch trồng cây của bạn</h1>
+            <p className="mt-3 max-w-3xl text-body text-ink-500 sm:text-body-lg">
+              Xem các vụ đang chạy, việc cần làm hôm nay và mở nhanh timeline chăm cây theo địa điểm.
             </p>
           </div>
-          <Link href="/dashboard/crop-plans/new">
+          <Link href="/dashboard/crop-plans/new" className="no-underline">
             <Button>
-              <Plus size={16} />
-              Tao ke hoach moi
+              <Plus strokeWidth={1.75} className="h-4 w-4" aria-hidden />
+              Tạo kế hoạch mới
             </Button>
           </Link>
         </div>
       </Card>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="rounded-[28px] border-emerald-100/70 bg-white/90">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700/65">Ke hoach dang theo doi</p>
-          <p className="mt-4 font-display text-4xl font-semibold text-slate-950">{activePlans.length}</p>
-          <p className="mt-2 text-sm leading-7 text-slate-600">So vu trong dang duoc theo doi trong he thong.</p>
+        <Card className="rounded-lg border-emerald-100/70 bg-white/95 shadow-sm">
+          <p className="text-overline text-leaf-700">Kế hoạch đang theo dõi</p>
+          <p className="mt-3 font-display text-4xl font-semibold text-ink-900">{activePlans.length}</p>
+          <p className="mt-2 text-body-sm leading-relaxed text-ink-500">
+            Số vụ trồng đang được theo dõi trong hệ thống.
+          </p>
         </Card>
-        <Card className="rounded-[28px] border-emerald-100/70 bg-white/90">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700/65">Nhac viec hom nay</p>
-          <p className="mt-4 font-display text-4xl font-semibold text-slate-950">{reminders.length}</p>
-          <p className="mt-2 text-sm leading-7 text-slate-600">Tong so thong bao can xem trong ngay.</p>
+        <Card className="rounded-lg border-emerald-100/70 bg-white/95 shadow-sm">
+          <p className="text-overline text-leaf-700">Nhắc việc hôm nay</p>
+          <p className="mt-3 font-display text-4xl font-semibold text-ink-900">{reminders.length}</p>
+          <p className="mt-2 text-body-sm leading-relaxed text-ink-500">
+            Tổng số thông báo cần xem trong ngày.
+          </p>
         </Card>
-        <Card className="rounded-[28px] border-emerald-100/70 bg-white/90">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700/65">Can xem lai</p>
-          <p className="mt-4 font-display text-4xl font-semibold text-slate-950">
+        <Card className="rounded-lg border-emerald-100/70 bg-white/95 shadow-sm">
+          <p className="text-overline text-leaf-700">Cần xem lại</p>
+          <p className="mt-3 font-display text-4xl font-semibold text-ink-900">
             {plans.filter((plan) => plan.status === "needs_review").length}
           </p>
-          <p className="mt-2 text-sm leading-7 text-slate-600">Ke hoach bi anh huong boi thoi tiet va can dieu chinh.</p>
+          <p className="mt-2 text-body-sm leading-relaxed text-ink-500">
+            Kế hoạch bị ảnh hưởng bởi thời tiết và cần điều chỉnh.
+          </p>
         </Card>
       </div>
 
       {error ? (
-        <Card className="rounded-[28px] border-rose-100 bg-rose-50/80 text-sm leading-7 text-rose-700">
+        <Card className="rounded-lg border-berry-300/50 bg-berry-300/15 text-body text-berry-500">
           {error}
         </Card>
       ) : null}
 
       {loading ? (
         <div className="space-y-4">
-          <Skeleton className="h-48 rounded-[30px] bg-white/70" />
-          <Skeleton className="h-48 rounded-[30px] bg-white/70" />
+          <Skeleton className="h-48 rounded-lg bg-white/70" />
+          <Skeleton className="h-48 rounded-lg bg-white/70" />
         </div>
       ) : null}
 
       {!loading && !plans.length ? (
-        <Card className="rounded-[30px] border-emerald-100/70 bg-white/90 p-10 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-            <CalendarRange size={22} />
+        <Card className="rounded-lg border-emerald-100/70 bg-white/95 p-10 text-center shadow-sm">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-leaf-100 text-leaf-700">
+            <Leaf strokeWidth={1.5} className="h-10 w-10" aria-hidden />
           </div>
-          <h2 className="mt-5 font-display text-3xl font-semibold text-slate-950">Ban chua tao ke hoach nao</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-600">
-            Bat dau voi mot ke hoach ca chua theo dia diem, he thong se tach tung buoc va tao thong bao cho ban.
+          <h2 className="mt-5 text-h2 text-ink-900">Chưa có kế hoạch trồng nào</h2>
+          <p className="mx-auto mt-3 max-w-md text-body text-ink-500">
+            Tạo kế hoạch đầu tiên để theo dõi mùa vụ, nhắc việc và thời tiết cho từng bước chăm cây.
           </p>
           <div className="mt-6">
-            <Link href="/dashboard/crop-plans/new">
-              <Button>Tao ke hoach dau tien</Button>
+            <Link href="/dashboard/crop-plans/new" className="no-underline">
+              <Button>
+                <Sprout strokeWidth={1.75} className="h-4 w-4" aria-hidden />
+                Tạo kế hoạch mới
+              </Button>
             </Link>
           </div>
         </Card>
@@ -126,14 +134,14 @@ export default function CropPlansPage() {
       ) : null}
 
       {reminders.length ? (
-        <Card className="rounded-[30px] border-amber-100 bg-amber-50/80">
+        <Card className="rounded-lg border-sun-400/40 bg-sun-100/40">
           <div className="flex items-start gap-3">
-            <span className="rounded-full bg-white p-3 text-amber-700 shadow-soft">
-              <TriangleAlert size={18} />
+            <span className="rounded-full bg-white p-3 text-sun-600 shadow-sm">
+              <TriangleAlert strokeWidth={1.75} className="h-5 w-5" aria-hidden />
             </span>
             <div>
-              <h3 className="font-display text-2xl font-semibold text-slate-950">Can lam trong hom nay</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-700">
+              <h3 className="text-h3 text-ink-900">Cần làm trong hôm nay</h3>
+              <p className="mt-2 text-body text-ink-700">
                 {reminders[0].title}: {reminders[0].body}
               </p>
             </div>
@@ -143,4 +151,3 @@ export default function CropPlansPage() {
     </div>
   );
 }
-

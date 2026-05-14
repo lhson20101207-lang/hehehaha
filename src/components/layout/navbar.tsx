@@ -42,7 +42,7 @@ export function Navbar() {
               href="/login"
               className="text-sm font-medium text-slate-700 transition hover:text-brand-700"
             >
-              Dang nhap
+              Đăng nhập
             </Link>
           </nav>
 
@@ -51,14 +51,16 @@ export function Navbar() {
               {brand.slogan}
             </span>
             <Link href="/login" className={buttonVariants({ variant: "primary" })}>
-              Dung thu ngay
+              Dùng thử ngay
             </Link>
           </div>
 
           <Button
             variant="ghost"
-            size="sm"
+            size="iconSm"
             className="lg:hidden"
+            type="button"
+            aria-label={open ? "Đóng menu" : "Mở menu"}
             onClick={() => setOpen((current) => !current)}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -92,7 +94,7 @@ export function Navbar() {
                 className={cn(buttonVariants({ variant: "primary" }), "w-full")}
                 onClick={() => setOpen(false)}
               >
-                Dung thu ngay
+                Dùng thử ngay
               </Link>
             </div>
           </div>

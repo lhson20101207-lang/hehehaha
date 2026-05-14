@@ -92,14 +92,14 @@ export const mockDiagnoses: DiagnosisRecord[] = [
     classificationReady: false,
     image: "/illustrations/leaf-sample-grape.svg",
     createdAt: "2026-03-18T06:45:00.000Z",
-    note: "YOLO đã xác nhận đây là ảnh lá nho hợp lệ. CNN chưa được kích hoạt trong phiên bản hiện tại của Leafiq.",
+    note: "YOLO đã xác nhận đây là ảnh lá nho hợp lệ. CNN chưa được kích hoạt trong phiên bản hiện tại của Agromind AI.",
     yoloVerified: true,
     leafConfidence: 0.93,
     leafCheckNote: "Ảnh có vùng xanh rõ và hình dạng lá đủ nổi bật để qua bước xác thực lá cục bộ.",
     inputMethod: "sample",
     origin: "mock",
     symptomSummary:
-      "Đây là một ảnh đầu vào tốt cho pipeline xác thực lá. Leafiq hiện dùng nó để minh họa quá trình kiểm tra ảnh và chuẩn bị dữ liệu trước khi có lớp phân loại bệnh.",
+      "Đây là một ảnh đầu vào tốt cho pipeline xác thực lá. Agromind AI hiện dùng nó để minh họa quá trình kiểm tra ảnh và chuẩn bị dữ liệu trước khi có lớp phân loại bệnh.",
     causes: [
       "Lá nằm nổi bật so với nền phía sau.",
       "Độ bão hòa màu và vùng thực vật đạt ngưỡng xác thực.",

@@ -65,7 +65,7 @@ export function HeroSection() {
                     <p className="text-xs uppercase tracking-[0.28em] text-emerald-50/50">
                       Ảnh đầu vào
                     </p>
-                    <p className="mt-2 font-display text-2xl font-semibold">Leafiq Lens</p>
+                    <p className="mt-2 font-display text-2xl font-semibold">Agromind Lens</p>
                   </div>
                   <div className="rounded-2xl bg-white/10 p-3">
                     <ScanSearch size={22} className="text-lime-200" />
@@ -74,7 +74,7 @@ export function HeroSection() {
                 <div className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-white/5 p-4">
                   <Image
                     src="/illustrations/hero-dashboard.svg"
-                    alt="Minh họa giao diện Leafiq"
+                    alt="Minh họa giao diện Agromind AI"
                     width={560}
                     height={460}
                     className="w-full rounded-[22px]"
@@ -119,7 +119,7 @@ export function HeroSection() {
                         Dễ sử dụng
                       </p>
                       <p className="mt-2 font-display text-2xl font-semibold">
-                        Leafiq được thiết kế để người dùng phổ thông vẫn có thể thao tác dễ dàng.
+                        Agromind AI được thiết kế để người dùng phổ thông vẫn có thể thao tác dễ dàng.
                       </p>
                     </div>
                   </div>

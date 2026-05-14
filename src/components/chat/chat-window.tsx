@@ -26,7 +26,7 @@ export function ChatWindow({
               >
                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em]">
                   {user ? <UserRound size={14} /> : <Bot size={14} />}
-                  {user ? "Người dùng" : "Leafiq"}
+                  {user ? "Người dùng" : "Agromind AI"}
                 </div>
                 <p className={`text-sm leading-7 ${user ? "text-slate-700" : "text-emerald-50/80"}`}>
                   {message.content}
@@ -42,7 +42,7 @@ export function ChatWindow({
               <span className="h-2 w-2 animate-bounce rounded-full bg-lime-200 [animation-delay:-0.2s]" />
               <span className="h-2 w-2 animate-bounce rounded-full bg-lime-200 [animation-delay:-0.1s]" />
               <span className="h-2 w-2 animate-bounce rounded-full bg-lime-200" />
-              Leafiq đang soạn phản hồi...
+              Agromind AI đang soạn phản hồi...
             </div>
           </div>
         ) : null}

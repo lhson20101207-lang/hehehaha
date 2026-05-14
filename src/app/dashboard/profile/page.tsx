@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { Camera } from "lucide-react";
+import { toast } from "sonner";
 
 import { PricingCard } from "@/components/pricing/pricing-card";
 import { Button } from "@/components/ui/button";
@@ -14,53 +16,86 @@ export default function DashboardProfilePage() {
   const { user, updateProfileLocal, setPlan } = useSessionStore();
   const [name, setName] = useState(user?.name ?? "");
   const [email, setEmail] = useState(user?.email ?? "");
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const currentPlan = useMemo(
     () => pricingPlans.find((plan) => plan.id === user?.currentPlan),
     [user?.currentPlan],
   );
 
+  const displayName = user?.name ?? "Người dùng Agromind AI";
+  const avatarSrc = avatarPreview ?? user?.avatar ?? "/avatars/user-demo.svg";
+
   return (
     <div className="space-y-6">
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-        <Card className="rounded-[34px] border-white/10 bg-white/5 text-white">
+        <Card variant="dark" padding="lg" className="border-border-dark bg-app-surface text-on-dark">
           <div className="flex items-start gap-4">
-            <div className="overflow-hidden rounded-[28px] border border-white/10 bg-white/10">
-              <Image
-                src={user?.avatar ?? "/avatars/user-demo.svg"}
-                alt={user?.name ?? "Leafiq User"}
-                width={140}
-                height={140}
-                className="h-[120px] w-[120px]"
+            <div className="group relative shrink-0">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const url = URL.createObjectURL(file);
+                  setAvatarPreview(url);
+                  toast.message("Ảnh xem trước", {
+                    description: "Đồng bộ avatar lên máy chủ sẽ có trong bản cập nhật sau.",
+                  });
+                }}
               />
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-border-dark ring-2 ring-leaf-500/20 transition hover:ring-leaf-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-400"
+                aria-label="Thay đổi ảnh đại diện"
+              >
+                {avatarPreview ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={avatarPreview} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <Image
+                    src={avatarSrc}
+                    alt={displayName}
+                    width={160}
+                    height={160}
+                    className="h-full w-full object-cover"
+                  />
+                )}
+                <span className="absolute inset-0 flex flex-col items-center justify-center bg-ink-900/50 opacity-0 transition group-hover:opacity-100">
+                  <Camera strokeWidth={1.75} className="h-6 w-6 text-on-dark" aria-hidden />
+                  <span className="mt-1 text-caption font-medium text-on-dark">Thay đổi</span>
+                </span>
+              </button>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-100/60">
-                Hồ sơ người dùng
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold">
-                {user?.name ?? "Leafiq User"}
-              </h2>
-              <p className="mt-2 text-sm text-emerald-50/75">{user?.email}</p>
-              <div className="mt-5 rounded-[24px] border border-white/10 bg-white/5 px-4 py-4 text-sm leading-7 text-emerald-50/75">
+              <p className="text-overline text-muted-on-dark">Hồ sơ người dùng</p>
+              <h2 className="mt-2 text-h2 text-on-dark-strong">{displayName}</h2>
+              <p className="mt-2 text-body-sm text-muted-on-dark">{user?.email}</p>
+              <div className="mt-5 rounded-lg border border-border-dark bg-app-surface-2 px-4 py-3 text-body-sm leading-relaxed text-muted-on-dark">
                 Gói hiện tại:{" "}
-                <span className="font-semibold text-lime-200">{currentPlan?.name ?? "Free"}</span>
+                <span className="font-semibold text-leaf-300">{currentPlan?.name ?? "Free"}</span>
                 <br />
-                Bạn có thể cập nhật tên hiển thị và email ngay tại đây.
+                Bạn có thể cập nhật tên hiển thị và email tại đây.
               </div>
             </div>
           </div>
         </Card>
 
-        <Card className="rounded-[34px] border-white/70 bg-white/90">
+        <Card variant="light" padding="lg" className="shadow-sm">
           <div className="grid gap-5 md:grid-cols-2">
             <Input label="Tên người dùng" value={name} onChange={(e) => setName(e.target.value)} />
-            <Input label="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <Input label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="mt-5 flex gap-3">
             <Button
               onClick={() => {
                 updateProfileLocal({ name, email });
+                toast.success("Đã lưu thông tin hồ sơ.");
               }}
             >
               Lưu thay đổi
@@ -69,15 +104,13 @@ export default function DashboardProfilePage() {
         </Card>
       </div>
 
-      <Card className="rounded-[34px] border-white/10 bg-white/5 text-white">
+      <Card variant="dark" padding="lg" className="border-border-dark bg-app-surface text-on-dark">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-100/60">
-              Gói dịch vụ
-            </p>
-            <h3 className="mt-2 font-display text-3xl font-semibold">Chọn gói phù hợp với bạn</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-7 text-emerald-50/75">
-              Mỗi gói phù hợp với một mức sử dụng khác nhau. Bạn có thể nâng cấp bất cứ lúc nào.
+            <p className="text-overline text-muted-on-dark">Gói dịch vụ</p>
+            <h3 className="mt-2 text-h2 text-on-dark-strong">Chọn gói phù hợp với bạn</h3>
+            <p className="mt-2 max-w-2xl text-body-sm leading-relaxed text-muted-on-dark">
+              Mỗi gói phù hợp với một mức sử dụng khác nhau. Bạn có thể nâng cấp hoặc hạ cấp bất cứ lúc nào.
             </p>
           </div>
         </div>
@@ -88,7 +121,10 @@ export default function DashboardProfilePage() {
               key={plan.id}
               plan={plan}
               currentPlan={user?.currentPlan}
-              onSelect={(planId) => setPlan(planId)}
+              onSelect={(planId) => {
+                setPlan(planId);
+                toast.success("Đã cập nhật gói", { description: `Gói hiện tại: ${planId}` });
+              }}
             />
           ))}
         </div>

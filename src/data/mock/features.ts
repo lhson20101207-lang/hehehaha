@@ -46,7 +46,7 @@ export const featureItems: FeatureItem[] = [
     eyebrow: "CNN Roadmap",
     title: "Sẵn sàng cho giai đoạn CNN tiếp theo",
     description:
-      "Leafiq tập trung làm tốt lớp YOLO xác thực ảnh lá ở hiện tại, đồng thời giữ sẵn dữ liệu đầu vào để mở rộng sang CNN khi sẵn sàng.",
+      "Agromind AI tập trung làm tốt lớp YOLO xác thực ảnh lá ở hiện tại, đồng thời giữ sẵn dữ liệu đầu vào để mở rộng sang CNN khi sẵn sàng.",
     accent: "from-cyan-300/30 via-emerald-100/25 to-transparent",
   },
 ];

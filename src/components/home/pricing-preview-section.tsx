@@ -24,7 +24,7 @@ export function PricingPreviewSection() {
 
       <div className="mt-8 flex justify-center">
         <Link href="/login" className={buttonVariants({ variant: "primary", size: "lg" })}>
-          Dùng thử Leafiq
+          Dùng thử Agromind AI
         </Link>
       </div>
     </SectionShell>

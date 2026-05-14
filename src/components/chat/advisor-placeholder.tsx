@@ -25,7 +25,7 @@ export function AdvisorPlaceholder({
             </h3>
             <p className="mt-3 text-sm leading-7 text-emerald-50/75">
               Chat này sẽ dùng kết quả CNN để tạo prompt chặt chẽ cho phần đánh giá, giải pháp và
-              điều trị. Khi chưa có CNN, Leafiq sẽ không giả lập trả lời để tránh gây hiểu nhầm.
+              điều trị. Khi chưa có CNN, Agromind AI sẽ không giả lập trả lời để tránh gây hiểu nhầm.
             </p>
           </div>
         </div>

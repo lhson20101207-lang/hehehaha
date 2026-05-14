@@ -94,7 +94,7 @@ export const useSessionStore = create<SessionState>()(
             initialized: true,
             status: "error",
             error:
-              err instanceof Error ? err.message : "Khong the xac thuc phien dang nhap.",
+              err instanceof Error ? err.message : "Không thể xác thực phiên đăng nhập.",
           });
         }
       },
@@ -115,7 +115,7 @@ export const useSessionStore = create<SessionState>()(
         } catch (err) {
           set({
             status: "error",
-            error: err instanceof Error ? err.message : "Dang nhap that bai.",
+            error: err instanceof Error ? err.message : "Đăng nhập thất bại.",
             isAuthenticated: false,
           });
           throw err;
@@ -139,7 +139,7 @@ export const useSessionStore = create<SessionState>()(
         } catch (err) {
           set({
             status: "error",
-            error: err instanceof Error ? err.message : "Dang ky that bai.",
+            error: err instanceof Error ? err.message : "Đăng ký thất bại.",
             isAuthenticated: false,
           });
           throw err;
@@ -162,8 +162,8 @@ export const useSessionStore = create<SessionState>()(
       loginLocalFallback: ({ email } = {}) =>
         set({
           user: {
-            name: "Nguoi dung Leafiq",
-            email: email?.trim() || "demo@leafiq.vn",
+            name: "Người dùng Agromind AI",
+            email: email?.trim() || "demo@agromindai.vn",
             avatar: "/avatars/user-demo.svg",
             currentPlan: "free",
           },
@@ -183,8 +183,8 @@ export const useSessionStore = create<SessionState>()(
                 currentPlan: plan,
               }
             : {
-                name: "Nguoi dung Leafiq",
-                email: "demo@leafiq.vn",
+                name: "Người dùng Agromind AI",
+                email: "demo@agromindai.vn",
                 avatar: "/avatars/user-demo.svg",
                 currentPlan: plan,
               },

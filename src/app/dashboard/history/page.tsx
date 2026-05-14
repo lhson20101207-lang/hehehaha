@@ -75,7 +75,7 @@ export default function DashboardHistoryPage() {
 
       <div className="grid gap-4">
         {filtered.map((item) => (
-          <Link key={item.id} href={`/dashboard/results/${item.id}`}>
+          <Link key={item.id} href={`/dashboard/results/${item.id}`} className="no-underline block">
             <Card className="rounded-[32px] border-white/10 bg-white/5 text-white transition hover:-translate-y-1 hover:bg-white/10">
               <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
                 <div>

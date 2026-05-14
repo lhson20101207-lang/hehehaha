@@ -11,34 +11,38 @@ import { useSessionStore } from "@/store/session-store";
 
 const titleMap: Record<string, { title: string; description: string }> = {
   "/dashboard": {
-    title: "Bang dieu khien tong quan",
-    description: "Xem nhanh hoat dong gan day, lich su anh va goi dich vu hien tai.",
+    title: "Bảng điều khiển tổng quan",
+    description: "Hoạt động gần đây, lịch sử ảnh và gói dịch vụ hiện tại.",
   },
   "/dashboard/diagnosis": {
-    title: "Kiem tra anh la cay",
-    description:
-      "Tai anh hoac chup anh de he thong kiem tra xem day co dung la la cay hay khong.",
+    title: "Kiểm tra ảnh lá cây",
+    description: "Tải ảnh hoặc chụp ảnh để hệ thống xác minh đây có phải lá cây hay không.",
   },
   "/dashboard/chat": {
-    title: "Chat tu van",
-    description: "Tro chuyen voi AI hoac mo kenh chuyen gia nong nghiep khi can ho tro sau hon.",
+    title: "Chat tư vấn",
+    description: "Trò chuyện với AI hoặc mở kênh chuyên gia nông nghiệp khi cần hỗ trợ sâu hơn.",
   },
   "/dashboard/history": {
-    title: "Lich su kiem tra anh",
-    description: "Xem lai nhung anh la ban da luu theo thoi gian.",
+    title: "Lịch sử kiểm tra ảnh",
+    description: "Xem lại các ảnh lá đã lưu theo thời gian.",
   },
   "/dashboard/pricing": {
-    title: "Goi dich vu",
-    description: "So sanh cac goi de chon trai nghiem phu hop voi nhu cau cua ban.",
+    title: "Gói dịch vụ",
+    description: "So sánh các gói để chọn trải nghiệm phù hợp với nhu cầu.",
   },
   "/dashboard/profile": {
-    title: "Ho so nguoi dung",
-    description: "Quan ly thong tin tai khoan va goi ban dang su dung.",
+    title: "Hồ sơ người dùng",
+    description: "Quản lý thông tin tài khoản và gói bạn đang sử dụng.",
   },
   "/dashboard/crop-plans": {
-    title: "Ke hoach trong cay",
-    description: "Theo doi ke hoach cham cay theo dia diem, thoi tiet va tien do thuc hien.",
+    title: "Kế hoạch trồng cây",
+    description: "Theo dõi kế hoạch chăm cây theo địa điểm, thời tiết và tiến độ thực hiện.",
   },
+};
+
+const checkoutMeta = {
+  title: "Thanh toán nâng cấp gói",
+  description: "Điền thông tin và xác nhận để hệ thống đối soát giao dịch.",
 };
 
 export function DashboardTopbar({
@@ -53,56 +57,71 @@ export function DashboardTopbar({
   const { user, logout } = useSessionStore();
 
   const pageMeta =
-    titleMap[pathname] ??
-    (pathname.startsWith("/dashboard/results")
-      ? {
-          title: "Ket qua kiem tra anh",
-          description: "Xem lai anh da kiem tra va nhung goi y tiep theo.",
-        }
-      : pathname.startsWith("/dashboard/crop-plans/")
-        ? {
-            title: "Chi tiet ke hoach trong cay",
-            description: "Mo tung buoc can lam, xem lich va cap nhat tien do cham cay.",
-          }
-        : titleMap["/dashboard"]);
+    pathname.startsWith("/dashboard/pricing/checkout")
+      ? checkoutMeta
+      : (titleMap[pathname] ??
+        (pathname.startsWith("/dashboard/results")
+          ? {
+              title: "Kết quả kiểm tra ảnh",
+              description: "Xem lại ảnh đã kiểm tra và các gợi ý tiếp theo.",
+            }
+          : pathname.startsWith("/dashboard/crop-plans/")
+            ? {
+                title: "Chi tiết kế hoạch trồng cây",
+                description: "Mở từng bước cần làm, xem lịch và cập nhật tiến độ chăm cây.",
+              }
+            : titleMap["/dashboard"]));
 
   return (
-    <div className="sticky top-0 z-30 border-b border-white/10 bg-[#10231c]/80 px-4 py-4 backdrop-blur-xl sm:px-6 lg:px-10">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex items-start gap-3">
-          <Button variant="outline" size="sm" className="mt-1 lg:hidden" onClick={onOpenMobileNav}>
-            <Menu size={16} />
+    <header className="workspace-header sticky top-0 z-50 flex min-h-[72px] shrink-0 border-b border-border-dark bg-app backdrop-blur-md">
+      <div className="flex w-full min-w-0 flex-col gap-3 px-4 py-3 sm:px-6 lg:flex lg:h-[72px] lg:flex-row lg:items-center lg:gap-4 lg:py-0 lg:px-8">
+        <div className="flex min-w-0 flex-1 items-start gap-3 lg:items-center">
+          <Button
+            type="button"
+            variant="outline"
+            size="iconSm"
+            className="mt-0.5 shrink-0 border-border-dark lg:hidden"
+            aria-label="Mở menu điều hướng"
+            onClick={onOpenMobileNav}
+          >
+            <Menu strokeWidth={1.75} className="h-4 w-4" />
           </Button>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-100/60">
-              Leafiq workspace
-            </p>
-            <h1 className="mt-2 font-display text-2xl font-semibold text-white">{pageMeta.title}</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-emerald-50/75">
+
+          <div className="min-w-0 flex-1">
+            <p className="text-overline text-muted-on-dark">Agromind AI workspace</p>
+            <h1
+              className="mt-0.5 truncate text-xl font-semibold tracking-tight text-on-dark-strong sm:text-h3"
+              aria-describedby="dashboard-page-desc"
+            >
+              {pageMeta.title}
+            </h1>
+            <p id="dashboard-page-desc" className="sr-only">
               {pageMeta.description}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 xl:justify-end">
-          <Badge variant="dark">Goi {getPlanLabel(user?.currentPlan ?? "free")}</Badge>
-          <Button variant="secondary" size="sm" className="px-4" onClick={onOpenUpgrade}>
-            <Rocket size={15} />
-            Nang cap
+        <div className="flex shrink-0 flex-wrap items-center justify-start gap-2 sm:justify-end lg:ml-auto">
+          <Badge variant="dark" className="no-underline">
+            Gói {getPlanLabel(user?.currentPlan ?? "free")}
+          </Badge>
+          <Button variant="secondary" size="sm" onClick={onOpenUpgrade}>
+            <Rocket strokeWidth={1.75} className="h-4 w-4" />
+            Nâng cấp
           </Button>
           <Link
             href="/dashboard/pricing"
-            className="inline-flex h-10 items-center justify-center rounded-full border border-white/10 px-4 text-sm font-medium text-white/90 transition hover:bg-white/10"
+            className="no-underline inline-flex h-8 items-center justify-center rounded-md border border-border-dark px-3 text-body-sm font-medium text-on-dark transition duration-150 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40"
           >
-            Xem goi
+            Xem gói
           </Link>
-          <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-3 py-2">
-            <div className="flex items-center gap-2">
-              <UserCircle2 size={20} className="text-emerald-100/70" />
-              <div>
-                <p className="text-sm font-semibold text-white">{user?.name ?? "Leafiq User"}</p>
-                <p className="text-xs text-emerald-50/60">{user?.email ?? "demo@leafiq.vn"}</p>
-              </div>
+          <div className="ml-1 flex items-center gap-2 rounded-md border border-border-dark bg-app-surface-2 px-2 py-1">
+            <UserCircle2 strokeWidth={1.75} className="h-5 w-5 shrink-0 text-muted-on-dark" aria-hidden />
+            <div className="max-w-[160px] text-left sm:max-w-[200px] xl:block">
+              <p className="truncate text-body-sm font-semibold text-on-dark-strong">
+                {user?.name ?? "Người dùng Agromind AI"}
+              </p>
+              <p className="truncate text-caption text-muted-on-dark">{user?.email ?? "demo@agromindai.vn"}</p>
             </div>
             <button
               type="button"
@@ -110,13 +129,13 @@ export function DashboardTopbar({
                 logout();
                 router.push("/login");
               }}
-              className="rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/70 transition hover:bg-white/10 hover:text-white"
+              className="rounded-md border border-border-dark px-2 py-1 text-caption font-semibold text-muted-on-dark transition hover:bg-white/5 hover:text-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40"
             >
-              Dang xuat
+              Đăng xuất
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

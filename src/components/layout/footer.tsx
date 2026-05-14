@@ -32,7 +32,7 @@ export function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-[0.24em] text-emerald-100/60">
               Liên hệ
             </h3>
-            <p className="text-sm text-emerald-50/75">hello@leafiq.vn</p>
+            <p className="text-sm text-emerald-50/75">hello@agromindai.vn</p>
             <p className="text-sm text-emerald-50/75">028 7300 2040</p>
             <p className="text-sm text-emerald-50/75">Khu công nghệ nông nghiệp, TP.HCM</p>
           </div>
@@ -54,7 +54,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-4 text-sm text-emerald-50/60">
-          Leafiq 2026. Giao diện demo frontend cho nền tảng xác thực ảnh lá cây và tư vấn nông nghiệp bằng AI.
+          Agromind AI 2026. Giao diện demo frontend cho nền tảng xác thực ảnh lá cây và tư vấn nông nghiệp bằng AI.
         </div>
       </div>
     </footer>

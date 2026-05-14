@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
@@ -18,7 +17,7 @@ export default function LoginPage() {
   const { login, loginLocalFallback, isAuthenticated, status, error, clearError } =
     useSessionStore();
 
-  const [email, setEmail] = useState("demo@leafiq.vn");
+  const [email, setEmail] = useState("demo@agromindai.vn");
   const [password, setPassword] = useState("Demo@12345");
 
   useEffect(() => {
@@ -52,8 +51,8 @@ export default function LoginPage() {
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
       const shouldFallback =
-        message.includes("Khong the ket noi backend") ||
-        message.includes("qua lau") ||
+        message.includes("Không thể kết nối backend") ||
+        message.includes("quá lâu") ||
         message.includes("Failed to fetch");
 
       if (shouldFallback) {
@@ -68,136 +67,143 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto grid min-h-[calc(100vh-3rem)] max-w-7xl gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        <Card className="relative overflow-hidden rounded-[40px] border-white/70 bg-[#10231c] p-8 text-white shadow-float">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(135,224,167,0.18),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(236,248,180,0.12),transparent_28%)]" />
-          <div className="relative flex h-full flex-col">
+    <main id="main-content" className="min-h-screen bg-ink-50 px-4 py-8 sm:px-6 lg:px-10">
+      <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-stretch">
+        <Card
+          variant="dark"
+          padding="lg"
+          className="relative overflow-hidden border-border-dark bg-app text-on-dark"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.35]"
+            style={{
+              backgroundImage: `radial-gradient(circle, rgba(232,241,235,0.14) 1px, transparent 1px)`,
+              backgroundSize: "20px 20px",
+            }}
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-hero-radial opacity-90"
+            aria-hidden
+          />
+          <div className="relative flex h-full flex-col justify-between gap-10">
             <div className="flex items-center justify-between gap-4">
               <Logo dark />
               <Link
                 href="/"
-                className="rounded-full border border-white/10 px-4 py-2 text-sm font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
+                className="rounded-md border border-border-dark px-3 py-2 text-body-sm font-medium text-muted-on-dark transition hover:bg-white/5 hover:text-on-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40"
               >
-                Ve trang chu
+                Về trang chủ
               </Link>
             </div>
 
-            <div className="mt-12 max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-100/70">
-                Dang nhap
-              </p>
-              <h1 className="mt-6 font-display text-5xl font-semibold leading-tight">
-                Mo workspace Leafiq de luu chuan doan va tiep tuc quy trinh.
-              </h1>
-              <p className="mt-5 text-base leading-8 text-emerald-50/75">
-                {brand.slogan} Chi can email va mat khau de vao he thong, luu lich su va su dung
-                chat Light RAG.
+            <div>
+              <p className="text-overline text-muted-on-dark">Đăng nhập</p>
+              <h1 className="mt-3 text-display text-on-dark">Chào mừng trở lại Agromind AI</h1>
+              <p className="mt-4 max-w-md text-body-lg text-muted-on-dark">
+                {brand.slogan} Chỉ cần email và mật khẩu để vào workspace, lưu lịch sử và dùng chat
+                LightRAG.
               </p>
             </div>
 
-            <div className="mt-8 rounded-[32px] border border-white/10 bg-white/5 p-5">
-              <Image
-                src="/illustrations/hero-dashboard.svg"
-                alt="Minh hoa dashboard Leafiq"
-                width={900}
-                height={680}
-                className="w-full rounded-[24px]"
-              />
-            </div>
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {[
-                "Dang nhap that bang JWT tu backend Django.",
-                "Moi chuan doan duoc luu theo tai khoan.",
-                "Tuong thich san voi PostgreSQL va Supabase.",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-[24px] bg-white/5 px-4 py-4 text-sm leading-7 text-emerald-50/75"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
+            <ul className="space-y-3 text-body-sm text-muted-on-dark">
+              <li className="flex gap-2">
+                <span className="text-leaf-300" aria-hidden>
+                  ·
+                </span>
+                Đăng nhập thật bằng JWT từ backend Django.
+              </li>
+              <li className="flex gap-2">
+                <span className="text-leaf-300" aria-hidden>
+                  ·
+                </span>
+                Mỗi chẩn đoán được gắn với tài khoản của bạn.
+              </li>
+              <li className="flex gap-2">
+                <span className="text-leaf-300" aria-hidden>
+                  ·
+                </span>
+                Tương thích sẵn với PostgreSQL và Supabase.
+              </li>
+            </ul>
           </div>
         </Card>
 
-        <Card className="rounded-[40px] border-white/70 bg-white/90 p-6 shadow-soft sm:p-8">
+        <Card variant="light" padding="lg" className="flex flex-col justify-center shadow-md">
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-emerald-100 p-3 text-brand-700">
-              <ShieldCheck size={20} />
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-leaf-100 text-leaf-700">
+              <ShieldCheck strokeWidth={1.75} className="h-5 w-5" aria-hidden />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-700">
-                Secure Access
-              </p>
-              <h2 className="mt-1 font-display text-3xl font-semibold text-ink">
-                Dang nhap tai khoan
-              </h2>
+              <p className="text-overline text-leaf-700">Truy cập an toàn</p>
+              <h2 className="mt-1 text-h2 text-ink-900">Đăng nhập tài khoản</h2>
             </div>
           </div>
 
           <form className="mt-8" onSubmit={handleSubmit}>
-            <div className="space-y-5">
+            <div className="space-y-4">
               <Input
                 label="Email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => {
                   clearError();
                   setEmail(e.target.value);
                 }}
-                placeholder="vd: demo@leafiq.vn"
+                placeholder="vd: demo@agromindai.vn"
               />
               <Input
-                label="Mat khau"
+                label="Mật khẩu"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => {
                   clearError();
                   setPassword(e.target.value);
                 }}
-                placeholder="Nhap mat khau"
+                placeholder="Nhập mật khẩu"
               />
             </div>
 
             {error ? (
-              <div className="mt-6 rounded-[24px] border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-7 text-amber-950">
+              <div
+                role="alert"
+                className="mt-5 rounded-md border border-amber-200/80 bg-amber-50 px-4 py-3 text-body text-amber-950"
+              >
                 {error}
               </div>
             ) : null}
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" loading={status === "loading"} type="submit">
-                Vao dashboard
-                <ArrowRight size={18} />
+                Vào dashboard
+                <ArrowRight strokeWidth={1.75} className="h-4 w-4" aria-hidden />
               </Button>
 
               <Link
                 href="/register"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-emerald-200 px-6 text-sm font-medium text-slate-700 transition hover:bg-emerald-50"
+                className="inline-flex h-12 items-center justify-center rounded-md border border-border-light bg-leaf-50 px-5 text-body font-medium text-ink-900 transition hover:bg-leaf-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40"
               >
-                Tao tai khoan
+                Tạo tài khoản
               </Link>
 
               <Link
                 href="/dashboard"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-slate-200 px-6 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                className="inline-flex h-12 items-center justify-center rounded-md border border-ink-100 px-5 text-body font-medium text-ink-700 transition hover:bg-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40"
               >
-                Mo dashboard demo
+                Mở dashboard demo
               </Link>
             </div>
           </form>
 
-          <div className="mt-6 text-sm text-slate-600">
-            Tai khoan test: <span className="font-semibold">demo@leafiq.vn</span> /
-            <span className="font-semibold"> Demo@12345</span>
-          </div>
-          <div className="mt-3 text-xs leading-6 text-slate-500">
-            Neu bam dang nhap ma khong vao duoc, hay kiem tra backend Django dang chay tai
-            <span className="font-semibold"> http://127.0.0.1:8000</span>.
-          </div>
+          <p className="mt-6 text-caption text-ink-500">
+            Tài khoản thử: <span className="text-ink-700">demo@agromindai.vn</span> /{" "}
+            <span className="text-ink-700">Demo@12345</span>
+            <span className="mt-2 block text-ink-500">
+              Nếu bấm đăng nhập mà không vào được, hãy kiểm tra backend Django tại{" "}
+              <span className="font-medium text-ink-700">http://127.0.0.1:8000</span>.
+            </span>
+          </p>
         </Card>
       </div>
     </main>

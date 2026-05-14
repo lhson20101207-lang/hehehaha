@@ -27,7 +27,7 @@ export function MissionSection() {
   return (
     <SectionShell
       eyebrow="Sứ mệnh thương hiệu"
-      title="Leafiq định vị mình là nền tảng nông nghiệp công nghệ cao, sạch, thân thiện và đáng tin cậy."
+      title="Agromind AI định vị mình là nền tảng nông nghiệp công nghệ cao, sạch, thân thiện và đáng tin cậy."
       description={brand.mission}
     >
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -40,7 +40,7 @@ export function MissionSection() {
               Công nghệ AI đủ gần gũi để nông dân tin dùng ngay từ lần đầu.
             </h3>
             <p className="mt-5 max-w-2xl text-base leading-8 text-emerald-50/75">
-              Leafiq dùng cách trình bày trực quan, ngôn ngữ tiếng Việt rõ ràng và các tín hiệu thương hiệu sạch sẽ để giảm cảm giác phức tạp thường gặp trong sản phẩm AI.
+              Agromind AI dùng cách trình bày trực quan, ngôn ngữ tiếng Việt rõ ràng và các tín hiệu thương hiệu sạch sẽ để giảm cảm giác phức tạp thường gặp trong sản phẩm AI.
             </p>
           </Card>
         </Reveal>

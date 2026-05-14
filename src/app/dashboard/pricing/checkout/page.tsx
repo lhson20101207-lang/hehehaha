@@ -30,7 +30,7 @@ const PLAN_AMOUNTS: Record<Exclude<PlanTier, "free">, number> = {
 
 const MAX_CHECK_ATTEMPTS = 24;
 
-/** Ma QR chuyen khoan theo goi (anh ban cung cap). */
+/** Mã QR chuyển khoản theo gói (ảnh bạn cung cấp). */
 const PLAN_QR_IMAGE: Record<Exclude<PlanTier, "free">, string> = {
   pro: "https://prepared-amethyst-16qhtyx0oe.edgeone.app/z7815484741895_e78d88fe41b29acbdc0bed0f01119b54.jpg",
   plus: "https://lexical-copper-dbnxp9teqz.edgeone.app/z7815486809538_89364190a8fe6f5279d21ec76222ae1f.jpg",
@@ -41,7 +41,7 @@ const DEFAULT_RECIPIENT_ACCOUNT_NUMBER = "1064563291";
 type PayerBankOption = {
   id: string;
   label: string;
-  /** Mo trang tai / cai dat app mobile banking (khong the mo truc tiep man hinh chuyen khoan vi moi ngan hang khac nhau). */
+  /** Mở trang tải / cài đặt app mobile banking (không thể mở trực tiếp màn hình chuyển khoản vì mỗi ngân hàng khác nhau). */
   playStoreUrl: string;
   appStoreUrl: string;
 };
@@ -91,7 +91,7 @@ const PAYER_BANK_OPTIONS: PayerBankOption[] = [
   },
   {
     id: "other",
-    label: "Ngan hang khac (tu mo app)",
+    label: "Ngân hàng khác (tự mở app)",
     playStoreUrl: "https://www.google.com/search?q=mobile+banking+app",
     appStoreUrl: "https://www.google.com/search?q=mobile+banking+app",
   },
@@ -178,7 +178,7 @@ export default function PricingCheckoutPage() {
     });
 
     if (!res.ok) {
-      throw new Error("Chua xac nhan duoc thanh toan tu he thong.");
+      throw new Error("Chưa xác nhận được thanh toán từ hệ thống.");
     }
 
     const data = (await res.json()) as {
@@ -215,7 +215,7 @@ export default function PricingCheckoutPage() {
     }
 
     setStatus("checking");
-    setStatusNote("Dang doi he thong doi soat giao dich...");
+    setStatusNote("Đang đợi hệ thống đối soát giao dịch…");
     setAttempts(0);
     stopPolling();
 
@@ -224,13 +224,13 @@ export default function PricingCheckoutPage() {
       if (firstCheck.isPaid) {
         setPlan(planId);
         setStatus("paid");
-        setStatusNote("Da nhan tien. He thong da tu dong nang cap goi cua ban.");
+        setStatusNote("Đã nhận tiền. Hệ thống đã tự động nâng cấp gói của bạn.");
         router.replace(`/dashboard/pricing?upgraded=${planId}`);
         return;
       }
 
       setStatus("pending");
-      setStatusNote(firstCheck.note || "Chua ghi nhan giao dich. He thong se tiep tuc kiem tra tu dong.");
+      setStatusNote(firstCheck.note || "Chưa ghi nhận giao dịch. Hệ thống sẽ tiếp tục kiểm tra tự động.");
 
       timerRef.current = setInterval(async () => {
         setAttempts((prev) => prev + 1);
@@ -241,21 +241,21 @@ export default function PricingCheckoutPage() {
             stopPolling();
             setPlan(planId);
             setStatus("paid");
-            setStatusNote("Da nhan tien. He thong da tu dong nang cap goi cua ban.");
+            setStatusNote("Đã nhận tiền. Hệ thống đã tự động nâng cấp gói của bạn.");
             router.replace(`/dashboard/pricing?upgraded=${planId}`);
             return;
           }
 
           setStatus("pending");
-          setStatusNote(result.note || "He thong chua nhan duoc tien. Ban van giu nguyen goi hien tai.");
+          setStatusNote(result.note || "Hệ thống chưa nhận được tiền. Bạn vẫn giữ nguyên gói hiện tại.");
         } catch {
           setStatus("pending");
-          setStatusNote("Tam thoi chua doi soat duoc. He thong se thu lai.");
+          setStatusNote("Tạm thời chưa đối soát được. Hệ thống sẽ thử lại.");
         }
       }, 5000);
     } catch (error) {
       setStatus("error");
-      setStatusNote(error instanceof Error ? error.message : "Khong the kiem tra thanh toan.");
+      setStatusNote(error instanceof Error ? error.message : "Không thể kiểm tra thanh toán.");
     }
   }
 
@@ -264,7 +264,9 @@ export default function PricingCheckoutPage() {
       stopPolling();
       if (status !== "paid") {
         setStatus("pending");
-        setStatusNote("Da qua thoi gian doi soat. Neu he thong chua nhan duoc tien thi goi se khong duoc nang cap.");
+        setStatusNote(
+          "Đã quá thời gian đối soát. Nếu hệ thống chưa nhận được tiền thì gói sẽ không được nâng cấp.",
+        );
       }
     }
   }, [attempts, status]);
@@ -273,11 +275,11 @@ export default function PricingCheckoutPage() {
     return (
       <Card className="rounded-[30px] border-white/10 bg-white/5 text-white">
         <p className="text-sm leading-7 text-emerald-50/85">
-          Goi nay khong can thanh toan. Ban co the quay lai trang bang gia.
+          Gói này không cần thanh toán. Bạn có thể quay lại trang bảng giá.
         </p>
         <div className="mt-5">
           <Link href="/dashboard/pricing" className="text-sm text-lime-200 underline underline-offset-4">
-            Quay lai bang gia
+            Quay lại bảng giá
           </Link>
         </div>
       </Card>
@@ -290,15 +292,16 @@ export default function PricingCheckoutPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-emerald-100/60">
-              Thanh toan nang cap
+              Thanh toán nâng cấp
             </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold">Nang cap goi {plan.name}</h2>
+            <h2 className="mt-3 font-display text-3xl font-semibold">Nâng cấp gói {plan.name}</h2>
             <p className="mt-3 text-sm leading-7 text-emerald-50/80">
-              He thong chi nang cap khi doi soat thanh cong giao dich. Neu chua nhan duoc tien, goi hien tai van duoc giu nguyen.
+              Hệ thống chỉ nâng cấp khi đối soát thành công giao dịch. Nếu chưa nhận được tiền, gói hiện tại vẫn được giữ
+              nguyên.
             </p>
           </div>
           <Link href="/dashboard/pricing" className="text-sm text-lime-200 underline underline-offset-4">
-            Quay lai bang gia
+            Quay lại bảng giá
           </Link>
         </div>
       </Card>
@@ -308,7 +311,7 @@ export default function PricingCheckoutPage() {
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid gap-4 md:grid-cols-2">
               <label className="block space-y-2">
-                <span className="text-sm font-semibold text-emerald-50">Nguoi chuyen khoan</span>
+                <span className="text-sm font-semibold text-emerald-50">Người chuyển khoản</span>
                 <input
                   className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                   value={payerName}
@@ -317,7 +320,7 @@ export default function PricingCheckoutPage() {
                 />
               </label>
               <label className="block space-y-2">
-                <span className="text-sm font-semibold text-emerald-50">Ngan hang ban chuyen tu</span>
+                <span className="text-sm font-semibold text-emerald-50">Ngân hàng bạn chuyển từ</span>
                 <select
                   className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                   value={payerBankId}
@@ -339,7 +342,7 @@ export default function PricingCheckoutPage() {
             </div>
 
             <label className="block space-y-2">
-              <span className="text-sm font-semibold text-emerald-50">Noi dung chuyen khoan</span>
+              <span className="text-sm font-semibold text-emerald-50">Nội dung chuyển khoản</span>
               <input
                 className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                 value={transferCode}
@@ -350,11 +353,11 @@ export default function PricingCheckoutPage() {
 
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-100/65">
-                Thong tin nhan xac nhan thanh toan
+                Thông tin nhận xác nhận thanh toán
               </p>
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="block space-y-2 md:col-span-2">
-                  <span className="text-sm font-semibold text-emerald-50">Ho va ten</span>
+                  <span className="text-sm font-semibold text-emerald-50">Họ và tên</span>
                   <input
                     className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                     value={contactName}
@@ -369,12 +372,12 @@ export default function PricingCheckoutPage() {
                     className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                     value={contactEmail}
                     onChange={(event) => setContactEmail(event.target.value)}
-                    placeholder="ban@example.com"
+                    placeholder="bạn@example.com"
                     required
                   />
                 </label>
                 <label className="block space-y-2">
-                  <span className="text-sm font-semibold text-emerald-50">So dien thoai</span>
+                  <span className="text-sm font-semibold text-emerald-50">Số điện thoại</span>
                   <input
                     className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                     value={contactPhone}
@@ -384,32 +387,32 @@ export default function PricingCheckoutPage() {
                   />
                 </label>
                 <label className="block space-y-2 md:col-span-2">
-                  <span className="text-sm font-semibold text-emerald-50">Ghi chu (tuy chon)</span>
+                  <span className="text-sm font-semibold text-emerald-50">Ghi chú (tùy chọn)</span>
                   <input
                     className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                     value={contactNote}
                     onChange={(event) => setContactNote(event.target.value)}
-                    placeholder="VD: Vui long gui thong bao qua email cho toi"
+                    placeholder="VD: Vui lòng gửi thông báo qua email cho tôi"
                   />
                 </label>
               </div>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm leading-7 text-emerald-50/85">
-              <p className="mb-3 font-semibold text-lime-200">Thong tin nguoi nhan chuyen khoan</p>
+              <p className="mb-3 font-semibold text-lime-200">Thông tin người nhận chuyển khoản</p>
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="block space-y-2 md:col-span-2">
-                  <span className="text-sm font-semibold text-emerald-50">Ten tai khoan nhan</span>
+                  <span className="text-sm font-semibold text-emerald-50">Tên tài khoản nhận</span>
                   <input
                     className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                     value={recipientAccountName}
                     onChange={(event) => setRecipientAccountName(event.target.value)}
-                    placeholder="Theo ma QR / ten tren tai khoan"
+                    placeholder="Theo mã QR / tên trên tài khoản"
                     required
                   />
                 </label>
                 <label className="block space-y-2">
-                  <span className="text-sm font-semibold text-emerald-50">So tai khoan nhan</span>
+                  <span className="text-sm font-semibold text-emerald-50">Số tài khoản nhận</span>
                   <input
                     className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                     value={recipientAccountNumber}
@@ -418,33 +421,33 @@ export default function PricingCheckoutPage() {
                   />
                 </label>
                 <label className="block space-y-2">
-                  <span className="text-sm font-semibold text-emerald-50">Ngan hang nhan (neu biet)</span>
+                  <span className="text-sm font-semibold text-emerald-50">Ngân hàng nhận (nếu biết)</span>
                   <input
                     className="h-11 w-full rounded-2xl border border-white/15 bg-white/10 px-3 text-sm text-white outline-none transition focus:border-lime-200/70"
                     value={recipientBankName}
                     onChange={(event) => setRecipientBankName(event.target.value)}
-                    placeholder="VD: Theo ma QR"
+                    placeholder="VD: Theo mã QR"
                   />
                 </label>
               </div>
-              <p className="mt-3 text-xs text-emerald-100/70">So tien can chuyen: {formatVnd(amount)}</p>
+              <p className="mt-3 text-xs text-emerald-100/70">Số tiền cần chuyển: {formatVnd(amount)}</p>
             </div>
 
             {qrImageUrl ? (
               <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-100/65">
-                  Ma QR goi {plan.name}
+                  Mã QR gói {plan.name}
                 </p>
                 <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={qrImageUrl}
-                    alt={`Ma QR chuyen khoan goi ${plan.name}`}
+                    alt={`Mã QR chuyển khoản gói ${plan.name}`}
                     className="h-44 w-44 rounded-2xl border border-white/10 bg-white object-contain p-2 sm:h-52 sm:w-52"
                   />
                   <div className="max-w-md space-y-3 text-sm leading-7 text-emerald-50/85">
                     <p>
-                      Quet ma bang app ngan hang ban da chon, hoac chuyen dung so tai khoan{" "}
+                      Quét mã bằng app ngân hàng bạn đã chọn, hoặc chuyển đúng số tài khoản{" "}
                       <span className="font-semibold text-lime-200">{recipientAccountNumber || DEFAULT_RECIPIENT_ACCOUNT_NUMBER}</span>
                       .
                     </p>
@@ -456,13 +459,13 @@ export default function PricingCheckoutPage() {
                       onClick={() => selectedPayerBank && openPayerBankApp(selectedPayerBank)}
                     >
                       <Smartphone size={16} />
-                      Mo app {selectedPayerBank?.label ?? "ngan hang"} de chuyen khoan
+                      Mở app {selectedPayerBank?.label ?? "ngân hàng"} để chuyển khoản
                       <ExternalLink size={14} className="opacity-80" />
                     </Button>
                     <p className="text-xs text-emerald-100/65">
-                      Nut nay mo trang cai dat / mo app ngan hang (Android: CH Play, iPhone: App Store). Sau khi vao app,
-                      ban tu nhap so tien va noi dung chuyen khoan nhu ben tren. Website khong the tu mo man hinh chuyen
-                      tien thay cho app ngan hang.
+                      Nút này mở trang cài đặt / mở app ngân hàng (Android: CH Play, iPhone: App Store). Sau khi vào app,
+                      bạn tự nhập số tiền và nội dung chuyển khoản như bên trên. Website không thể tự mở màn hình chuyển
+                      tiền thay cho app ngân hàng.
                     </p>
                   </div>
                 </div>
@@ -471,7 +474,7 @@ export default function PricingCheckoutPage() {
 
             <Button type="submit" variant="secondary" size="md" loading={status === "checking"} className="w-full">
               <ArrowLeftRight size={16} />
-              Xac nhan va bat dau doi soat
+              Xác nhận và bắt đầu đối soát
             </Button>
           </form>
         </Card>
@@ -479,7 +482,7 @@ export default function PricingCheckoutPage() {
         <Card className="rounded-[30px] border-white/10 bg-white/5 text-white">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-100/65">
-              Trang thai thanh toan
+              Trạng thái thanh toán
             </p>
 
             <div
@@ -501,36 +504,36 @@ export default function PricingCheckoutPage() {
                   <Clock3 size={16} />
                 )}
                 {status === "paid"
-                  ? "Da nhan thanh toan"
+                  ? "Đã nhận thanh toán"
                   : status === "checking"
-                    ? "Dang doi soat"
+                    ? "Đang đối soát"
                     : status === "error"
-                      ? "Loi xac minh"
-                      : "Cho doi soat"}
+                      ? "Lỗi xác minh"
+                      : "Chờ đối soát"}
               </div>
-              <p>{statusNote || "Nhap thong tin va gui de bat dau doi soat."}</p>
+              <p>{statusNote || "Nhập thông tin và gửi để bắt đầu đối soát."}</p>
               {status !== "idle" && status !== "paid" ? (
-                <p className="mt-2 text-xs text-emerald-100/75">Lan kiem tra: {attempts}</p>
+                <p className="mt-2 text-xs text-emerald-100/75">Lần kiểm tra: {attempts}</p>
               ) : null}
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm leading-7 text-emerald-50/80">
               <p className="mb-2 flex items-center gap-2 font-semibold text-lime-200">
                 <ShieldCheck size={16} />
-                Quy tac nang cap goi
+                Quy tắc nâng cấp gói
               </p>
-              <p>- Da nhan tien: tu dong nang cap sang {plan.name}.</p>
-              <p>- Chua nhan tien: khong thay doi goi hien tai ({currentPlan.toUpperCase()}).</p>
+              <p>- Đã nhận tiền: tự động nâng cấp sang {plan.name}.</p>
+              <p>- Chưa nhận tiền: không thay đổi gói hiện tại ({currentPlan.toUpperCase()}).</p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-emerald-50/80">
               <p className="flex items-center gap-2 font-semibold text-lime-200">
                 <Landmark size={16} />
-                Luu y
+                Lưu ý
               </p>
               <p className="mt-2 leading-7">
-                Can backend ho tro endpoint doi soat giao dich: <code>/api/payments/verify-transfer/</code>.
-                Neu backend chua xac nhan duoc tien, he thong se giu nguyen goi hien tai.
+                Cần backend hỗ trợ endpoint đối soát giao dịch: <code>/api/payments/verify-transfer/</code>.
+                Nếu backend chưa xác nhận được tiền, hệ thống sẽ giữ nguyên gói hiện tại.
               </p>
             </div>
           </div>

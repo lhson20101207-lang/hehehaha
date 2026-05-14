@@ -1,63 +1,60 @@
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "dark" | "outline";
-type ButtonSize = "sm" | "md" | "lg";
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-60 active:scale-[0.98] active:duration-80 dark:focus-visible:ring-offset-app",
+  {
+    variants: {
+      variant: {
+        primary:
+          "bg-leaf-500 text-white shadow-sm hover:-translate-y-px hover:bg-leaf-600 hover:shadow-md",
+        secondary:
+          "border border-white/12 bg-white/8 text-on-dark shadow-sm hover:bg-white/10 dark:border-white/12",
+        secondaryOnLight:
+          "border border-border-light bg-leaf-50 text-ink-900 shadow-sm hover:bg-leaf-100",
+        ghost: "bg-transparent text-ink-700 hover:bg-ink-100/90",
+        ghostOnDark: "bg-transparent text-on-dark hover:bg-white/5",
+        outline:
+          "border border-white/12 bg-transparent text-on-dark hover:bg-white/8 dark:text-on-dark",
+        dark: "bg-ink-900 text-white shadow-sm hover:bg-leaf-950",
+      },
+      size: {
+        sm: "h-8 rounded-md px-4 text-body-sm",
+        md: "h-10 rounded-md px-5 text-body",
+        lg: "h-12 rounded-md px-6 text-body-lg",
+        icon: "h-10 w-10 shrink-0 rounded-md p-0",
+        iconSm: "h-8 w-8 shrink-0 rounded-md p-0",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+      size: "md",
+    },
+  },
+);
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  loading?: boolean;
-}
+export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
+  VariantProps<typeof buttonVariants> & {
+    loading?: boolean;
+  };
 
-const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    "bg-brand-500 text-white shadow-soft hover:bg-brand-600 focus-visible:ring-brand-300",
-  secondary:
-    "bg-white/90 text-ink shadow-soft ring-1 ring-emerald-100 hover:bg-white focus-visible:ring-brand-200",
-  ghost:
-    "bg-transparent text-emerald-900 hover:bg-emerald-100/80 focus-visible:ring-emerald-200",
-  dark:
-    "bg-ink text-white shadow-float hover:bg-emerald-950 focus-visible:ring-emerald-300",
-  outline:
-    "bg-transparent text-white ring-1 ring-white/20 hover:bg-white/10 focus-visible:ring-white/30",
-};
-
-const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-10 rounded-full px-4 text-sm",
-  md: "h-11 rounded-full px-5 text-sm",
-  lg: "h-12 rounded-full px-6 text-base",
-};
-
-export function buttonVariants({
-  variant = "primary",
-  size = "md",
-  className,
-}: {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  className?: string;
-}) {
-  return cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition duration-200 focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-60",
-    variantClasses[variant],
-    sizeClasses[size],
-    className,
-  );
-}
+export { buttonVariants };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", loading, children, ...props }, ref) => {
+  ({ className, variant, size, loading, children, ...props }, ref) => {
     return (
       <button
         ref={ref}
-        className={buttonVariants({ variant, size, className })}
+        className={cn(buttonVariants({ variant, size, className }))}
         {...props}
       >
         {loading ? (
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+          <span
+            className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+            aria-hidden
+          />
         ) : null}
         {children}
       </button>

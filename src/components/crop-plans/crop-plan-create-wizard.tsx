@@ -158,7 +158,7 @@ export function CropPlanCreateWizard() {
               Tao lich trong cay theo dia diem
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
-              Chon cay, dat vi tri tren ban do, nhap quy mo canh tac va de Leafiq tao lich cham cay chi tiet theo tung buoc.
+              Chon cay, dat vi tri tren ban do, nhap quy mo canh tac va de Agromind AI tao lich cham cay chi tiet theo tung buoc.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -440,7 +440,7 @@ export function CropPlanCreateWizard() {
                   Dang phan tich
                 </p>
                 <h3 className="mt-3 font-display text-2xl font-semibold text-slate-950">
-                  Leafiq dang tao lich trong phu hop
+                  Agromind AI dang tao lich trong phu hop
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
                   {loadingStages[loadingIndex]}

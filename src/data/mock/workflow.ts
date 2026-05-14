@@ -34,6 +34,6 @@ export const workflowSteps: WorkflowStep[] = [
     step: "Bước 5",
     title: "CNN sẽ được bổ sung ở giai đoạn tiếp theo",
     description:
-      "Leafiq đang ưu tiên làm chắc lớp YOLO trước. Khi CNN được tích hợp, các ảnh đã lưu sẽ trở thành dữ liệu đầu vào rất hữu ích.",
+      "Agromind AI đang ưu tiên làm chắc lớp YOLO trước. Khi CNN được tích hợp, các ảnh đã lưu sẽ trở thành dữ liệu đầu vào rất hữu ích.",
   },
 ];

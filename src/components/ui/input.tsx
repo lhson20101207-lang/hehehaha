@@ -8,22 +8,28 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, hint, ...props }, ref) => {
+  ({ className, label, hint, id: idProp, ...props }, ref) => {
+    const genId = React.useId();
+    const id = idProp ?? genId;
+
     return (
-      <label className="block space-y-2">
+      <div className="block space-y-1.5">
         {label ? (
-          <span className="text-sm font-semibold text-slate-700">{label}</span>
+          <label htmlFor={id} className="text-body-sm font-medium text-ink-700 dark:text-muted-on-dark">
+            {label}
+          </label>
         ) : null}
         <input
           ref={ref}
+          id={id}
           className={cn(
-            "h-12 w-full rounded-2xl border border-emerald-100 bg-white px-4 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-300 focus:ring-4 focus:ring-brand-100",
+            "h-11 w-full rounded-[10px] border border-ink-300/40 bg-white px-3.5 py-3 text-body text-ink-900 shadow-sm outline-none transition placeholder:text-ink-500 focus:border-leaf-500 focus:ring-2 focus:ring-leaf-500/30 dark:border-border-dark dark:bg-app-surface-2 dark:text-on-dark dark:placeholder:text-muted-on-dark",
             className,
           )}
           {...props}
         />
-        {hint ? <span className="text-xs text-slate-500">{hint}</span> : null}
-      </label>
+        {hint ? <p className="text-caption text-ink-500 dark:text-muted-on-dark">{hint}</p> : null}
+      </div>
     );
   },
 );

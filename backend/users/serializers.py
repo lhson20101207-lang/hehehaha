@@ -33,7 +33,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     def validate_email(self, value):
         normalized_email = value.strip().lower()
         if User.objects.filter(email=normalized_email).exists():
-            raise serializers.ValidationError("Email nay da duoc su dung.")
+            raise serializers.ValidationError("Email này đã được sử dụng.")
         return normalized_email
 
     def create(self, validated_data):
@@ -42,7 +42,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         user = User(
             username=build_unique_username(email),
             email=email,
-            full_name="",
+            full_name="Người dùng Leafiq",
         )
         user.set_password(password)
         user.save()
@@ -100,7 +100,7 @@ class EmailTokenSerializer(serializers.Serializer):
                 break
 
         if not user:
-            raise serializers.ValidationError("Email hoac mat khau khong dung.")
+            raise serializers.ValidationError("Email hoặc mật khẩu không đúng.")
 
         refresh = RefreshToken.for_user(user)
         refresh["username"] = user.username
